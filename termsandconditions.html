@@ -33,6 +33,18 @@
     /* ── Hero ─────────────────────────────────────────────── */
     .legal-hero { padding-bottom: 48px; }
     .legal-hero .hero-title { font-size: clamp(38px, 6vw, 72px); }
+    .legal-updated { margin: 14px 0 0; font-size: 13px; color: var(--text-dim); }
+
+    /* Box types table */
+    .plan-table { width: 100%; margin: 8px 0 14px; border-collapse: collapse; font-size: 14px; }
+    .plan-table th, .plan-table td {
+      padding: 12px 14px; text-align: left; vertical-align: top;
+      border-bottom: 1px solid var(--border);
+      line-height: 1.6; color: var(--text-dim);
+    }
+    .plan-table th { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); }
+    .plan-table td:first-child { color: var(--text); font-weight: 700; white-space: nowrap; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
     /* Jump links to each section */
     .jump {
@@ -50,7 +62,6 @@
       transition: border-color 0.18s, color 0.18s;
     }
     .jump a:hover { border-color: var(--accent); color: var(--accent); }
-    .jump-dot { width: 8px; height: 8px; border-radius: 50%; }
 
     /* ── Main: section panels ─────────────────────────────── */
     .legal { padding: 0 0 96px; }
@@ -68,22 +79,11 @@
     .panel:hover { border-color: var(--border-strong); }
 
     .panel-head { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
-    .panel-num {
-      width: 36px; height: 36px; flex-shrink: 0;
-      display: grid; place-items: center;
-      border-radius: 50%;
-      border: 1px solid var(--border-strong);
-      font-family: var(--font-display); font-weight: 700; font-style: italic;
-      color: var(--accent);
-    }
-    .panel-head .kicker { margin: 0 0 2px; }
     .panel-head h2 {
       margin: 0;
       font-family: var(--font-display);
       font-size: 26px; font-weight: 700; line-height: 1.2;
     }
-    .panel-pp .kicker { color: var(--success); }
-    .panel-ch .kicker { color: var(--warn); }
 
     .panel h3 {
       margin: 28px 0 10px; padding-top: 22px;
@@ -168,8 +168,11 @@
       <div class="header-actions">
         <a class="btn btn-ghost btn-sm header-cta" href="sendrequest.html">&larr; Back to the form</a>
         <button class="theme-toggle" type="button" aria-label="Toggle colour theme">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2M12 20.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1.5 12h2M20.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="tt-track" aria-hidden="true">
+            <span class="tt-night"></span><span class="tt-day"></span>
+            <span class="tt-stars"></span><span class="tt-clouds"></span>
+            <span class="tt-knob"><span class="tt-moon"></span><span class="tt-sun"></span></span>
+          </span>
         </button>
         <button class="header-icon" id="header-icon" type="button" aria-label="Open menu" aria-expanded="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -181,15 +184,17 @@
   <!-- ── HERO ─────────────────────────────────────────────── -->
   <section class="hero legal-hero">
     <div class="container hero-inner">
-      <p class="eyebrow"><span class="eyebrow-dot"></span>Terms &amp; Privacy</p>
       <h1 class="hero-title">The <em>fine print</em>,<br>made simple.</h1>
       <p class="hero-sub">
-        Please read these terms carefully before using LogoHub. By using our service, you agree to everything written here.
+        The rules for booking a box on LogoHub, and exactly what happens to your details, in plain words.
+        By using the site or booking a box, you agree to them.
       </p>
+      <p class="legal-updated">Last updated: 13 December 2026</p>
       <nav class="jump" aria-label="Sections">
-        <a href="#terms"><span class="jump-dot" style="background:var(--accent);"></span>Terms &amp; Conditions</a>
-        <a href="#privacy"><span class="jump-dot" style="background:var(--success);"></span>Privacy Policy</a>
-        <a href="#changes"><span class="jump-dot" style="background:var(--warn);"></span>Changes</a>
+        <a href="#summary">In Short</a>
+        <a href="#terms">Terms &amp; Conditions</a>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#changes">Changes</a>
       </nav>
     </div>
   </section>
@@ -198,48 +203,144 @@
   <section class="legal">
     <div class="container">
 
+      <!-- ── IN SHORT ── -->
+      <article class="panel panel-sum" id="summary">
+        <div class="panel-head">
+          <h2>In short</h2>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>No account needed.</strong> You book a box with a form and your email address. One email address can hold one box at a time.</li>
+          <li><strong>Four kinds of box.</strong> Free boxes have no end date, Available boxes get a 7-day free trial, Reserved boxes are paid online for 1 year, and Special boxes are booked through our support team.</li>
+          <li><strong>Payments go through Razorpay.</strong> Your card, UPI or bank details never reach LogoHub.</li>
+          <li><strong>Your listing is public; your email is not.</strong> Your logo, name, description and links are shown to everyone. Your email address is never shown and is stored only in a scrambled form.</li>
+          <li><strong>No cookies, no tracking.</strong> LogoHub sets no cookies and uses no analytics or advertising trackers.</li>
+          <li><strong>Keep it suitable for everyone.</strong> Adult, illegal, hateful or misleading content is removed without warning.</li>
+        </ul>
+      </article>
+
       <!-- ── TERMS AND CONDITIONS ── -->
       <article class="panel" id="terms">
         <div class="panel-head">
-          <span class="panel-num">1</span>
-          <div>
-            <p class="kicker">Terms and Conditions</p>
-            <h2>Using LogoHub</h2>
-          </div>
+          <h2>Terms and Conditions</h2>
         </div>
 
         <p>
-          Welcome to LogoHub! When you use our website or any of our services, you agree to follow these Terms and Conditions.
-          If you do not agree, please do not use our services.
+          Welcome to LogoHub! LogoHub (<strong>logohub.in</strong>) is a wall of 600 numbered boxes. A business, shop or creator
+          books a box and shows their logo in it. Anyone can click a logo to see the company's name, what they do, and links to
+          their website, social pages, app or shop. These Terms explain the rules for using the site and for booking a box.
+          If you do not agree with them, please do not use LogoHub.
         </p>
 
-        <h3>1. Acceptance of Terms</h3>
+        <h3>1. Accepting These Terms</h3>
         <ul class="bullet-list">
-          <li>Using our website means you have read and agreed to these Terms and to our <a class="text-link" style="margin:0" href="#privacy">Privacy Policy</a>.</li>
-          <li>
-            You must not use our service to access, share, or promote any content that is not suitable for all ages (18+ or adult content).
-            If your account is found doing this, it will be removed without any warning.
-            Please keep all content suitable for everyone — accounts that break this rule will be closed to keep our platform safe.
-          </li>
+          <li>By using the website, you agree to these Terms and to our <a class="text-link" style="margin:0" href="#privacy">Privacy Policy</a>.</li>
+          <li>When you book a box, you tick the box that says you agree to these Terms. You can only book if you agree.</li>
+          <li>You must be old enough to make a binding agreement where you live, or have permission from a parent or guardian, and you must have the right to act for the business you list.</li>
         </ul>
 
-        <h3>2. Account Creation</h3>
+        <h3>2. No Account Needed</h3>
         <ul class="bullet-list">
-          <li>
-            Some features may need you to create an account. You agree to give accurate and truthful information when signing up,
-            and to keep your account details up to date.
-          </li>
+          <li>LogoHub has no sign-up and no passwords. You book a box by filling in a form on the <a class="text-link" style="margin:0" href="sendrequest.html">Add Your Logo</a> page.</li>
+          <li>The email address you give is how we know your booking is yours. We send your confirmation and any important notices to it, so please use an address you check.</li>
+          <li><strong>One email address can hold one box at a time.</strong> A second booking with the same address is refused while the first box is still on the wall.</li>
+          <li>The information you give must be true and must belong to you or your business.</li>
         </ul>
 
-        <h3>3. What You Must and Must Not Do</h3>
-        <p>As a user of our service, you agree to behave responsibly and follow these rules:</p>
+        <h3>3. The Boxes and How Long They Last</h3>
+        <p>Every box has a fixed number. The kind of box decides how you book it and how long your logo stays up:</p>
+        <div class="table-wrap">
+          <table class="plan-table">
+            <thead>
+              <tr><th>Box</th><th>How to book</th><th>Price</th><th>How long</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Free</td>
+                <td>Book online straight away. These are the Mini boxes in the last row of the wall.</td>
+                <td>Free</td>
+                <td>No end date</td>
+              </tr>
+              <tr>
+                <td>Available</td>
+                <td>Book online straight away, no payment needed.</td>
+                <td>Free trial</td>
+                <td>7 days. To stay longer, reply to your confirmation email and our team will help you pay.</td>
+              </tr>
+              <tr>
+                <td>Reserved<br>(boxes 121&ndash;360)</td>
+                <td>Pay online when you book. No free trial.</td>
+                <td>Square &#8377;119, Horizontal &#8377;79, Vertical &#8377;79, Mini &#8377;49</td>
+                <td>1 year from the day you pay</td>
+              </tr>
+              <tr>
+                <td>Special<br>(boxes 1&ndash;120)</td>
+                <td>Mail our support team. We send you the price and help you pay.</td>
+                <td>Quoted by our team</td>
+                <td>1 year</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="bullet-list">
+          <li>Prices are in Indian Rupees and are per box, per year. The price depends on the shape of the box.</li>
+          <li>We may change prices for future bookings. A change never affects a box you have already paid for.</li>
+          <li>Once your logo is uploaded, it usually appears on the wall within a few minutes.</li>
+        </ul>
+
+        <h3>4. Your Logo and Listing</h3>
+        <div class="item">
+          <div class="item-num">1</div>
+          <div class="item-body">
+            <strong>What Your Listing Shows</strong>
+            <p>Your box shows your logo with a coloured border for your type of business. Clicking it opens your company name,
+            short description, type of service and the links you added. Each business also gets its own page on LogoHub.
+            All of this is public and can be found by search engines.</p>
+          </div>
+        </div>
+        <div class="item">
+          <div class="item-num">2</div>
+          <div class="item-body">
+            <strong>You Must Have the Right to Use It</strong>
+            <p>You keep ownership of your logo, name and content. You confirm that they belong to you or that you have permission
+            to use them, and that they do not copy, or imitate the look of, anyone else's brand or trademark. You allow LogoHub to show,
+            resize and crop them on the website for as long as your box is live.</p>
+          </div>
+        </div>
+        <div class="item">
+          <div class="item-num">3</div>
+          <div class="item-body">
+            <strong>Logo File Rules</strong>
+            <p>Your logo must be a PNG, JPG or WebP image of up to 1 MB, and should match the shape of the box you picked.
+            The <a class="text-link" style="margin:0" href="logoUploadInstructions.html">logo size guide</a> shows the right shape for each box.
+            A logo that does not fit its box may look cropped or stretched.</p>
+          </div>
+        </div>
+        <div class="item">
+          <div class="item-num">4</div>
+          <div class="item-body">
+            <strong>Your Links</strong>
+            <p>Every link must start with https:// or http:// and lead to your own website, social page, app, shop or location.
+            You are responsible for what your links lead to. We may remove a link that leads somewhere harmful or misleading.</p>
+          </div>
+        </div>
+        <div class="item">
+          <div class="item-num">5</div>
+          <div class="item-body">
+            <strong>Suitable for Everyone</strong>
+            <p>Your logo, description and links must be suitable for all ages. Adult (18+) content is not allowed. A listing that
+            breaks this rule is removed without any warning, to keep LogoHub safe for everyone.</p>
+          </div>
+        </div>
+
+        <h3>5. What You Must and Must Not Do</h3>
+        <p>As a user of LogoHub, you agree to behave responsibly and follow these rules:</p>
 
         <div class="item">
           <div class="item-num">1</div>
           <div class="item-body">
-            <strong>Use Our Services Legally</strong>
-            <p>You may only use LogoHub for lawful and ethical activities. You must not use our platform to break any local,
-            national, or international laws — such as sharing illegal content or causing harm to others.</p>
+            <strong>Use LogoHub Legally</strong>
+            <p>You may only use LogoHub for lawful and honest activities. You must not use it to break any local, national or
+            international law, for example by sharing illegal content or causing harm to others.</p>
           </div>
         </div>
 
@@ -247,11 +348,11 @@
           <div class="item-num">2</div>
           <div class="item-body">
             <strong>Do Not Disrupt the Website</strong>
-            <p>You must not try to damage or break our website or services. This includes:</p>
+            <p>You must not try to damage or break the website or its services. This includes:</p>
             <ul class="bullet-list">
-              <li>Trying to hack, overload, or crash our servers.</li>
-              <li>Using tools that cause errors or data loss.</li>
-              <li>Uploading viruses or harmful software.</li>
+              <li>Trying to hack, overload or crash our servers.</li>
+              <li>Using automated tools to send bookings or pull data from the site.</li>
+              <li>Uploading viruses or harmful files.</li>
             </ul>
           </div>
         </div>
@@ -260,43 +361,45 @@
           <div class="item-num">3</div>
           <div class="item-body">
             <strong>No Fraud or Harmful Behaviour</strong>
-            <p>You must not use our services to deceive or harm others. This includes:</p>
+            <p>You must not use LogoHub to deceive or harm others. This includes:</p>
             <ul class="bullet-list">
-              <li>Pretending to be someone else or giving false information.</li>
-              <li>Scams, identity theft, or anything dishonest.</li>
-              <li>Sharing hateful, abusive, or misleading content.</li>
-              <li>Harassing or bullying anyone on or through our platform.</li>
+              <li>Pretending to be another person or business, or giving false information.</li>
+              <li>Scams, fake offers or anything dishonest.</li>
+              <li>Hateful, abusive or misleading content.</li>
+              <li>Harassing or bullying anyone on or through LogoHub.</li>
             </ul>
           </div>
         </div>
 
         <p>
-          If you break any of these rules, we may suspend or close your account to protect our platform and other users.
+          If a listing breaks any of these rules, we may remove it at any time to protect LogoHub and its visitors.
         </p>
 
-        <h3>4. Payments</h3>
-        <p>If you use any of our paid services, the following payment rules apply:</p>
+        <h3>6. Payments</h3>
+        <p>When you pay for a Reserved or Special box, these rules apply:</p>
 
         <div class="item">
           <div class="item-num">1</div>
           <div class="item-body">
-            <strong>Paying for Services</strong>
-            <p>You agree to pay all fees and charges for any paid service you use — including subscriptions, products, or any
-            feature that costs money.</p>
+            <strong>Paying for a Box</strong>
+            <p>You agree to pay the price shown for the box you choose. Reserved boxes are paid online at the time of booking.
+            For a Special box, or to keep an Available box after its trial, our team tells you the amount by email.</p>
           </div>
         </div>
 
         <div class="item">
           <div class="item-num">2</div>
           <div class="item-body">
-            <strong>Payment Processor</strong>
+            <strong>Payments Are Handled by Razorpay</strong>
             <p>
-              Payments are handled by a third-party provider (such as PayPal). Your payment details are entered directly into
-              their secure system — not ours. When you pay, you also agree to their payment terms.
+              Online payments are processed by <strong>Razorpay</strong>, a licensed payment company. You pay with UPI, card,
+              net banking or any other method Razorpay offers. You enter your payment details into Razorpay's own secure window,
+              not into LogoHub, and you also agree to Razorpay's terms.
             </p>
             <ul class="bullet-list">
-              <li>Make sure your billing address matches your bank or payment provider's records to avoid payment failures.</li>
-              <li>We never store your card or sensitive payment details on our servers.</li>
+              <li>LogoHub never sees or stores your card, UPI or bank details. We only keep the payment and order numbers Razorpay gives us, as your receipt.</li>
+              <li>Your box is booked only after Razorpay confirms the payment. If the payment page closes early (for example, when a UPI app opens), the booking finishes automatically when you return to the page.</li>
+              <li>If money is taken but your box cannot be booked, the payment is refunded automatically. It usually reaches your account within 5&ndash;7 working days.</li>
             </ul>
           </div>
         </div>
@@ -307,7 +410,7 @@
             <strong>Box Selection Is Your Responsibility</strong>
             <p>
               Once you choose a box and complete payment, that choice is final. We cannot change your box or give a refund if
-              you picked the wrong one. Please double-check your choice before paying.
+              you picked the wrong one. Please double-check the box number and its shape before paying.
             </p>
           </div>
         </div>
@@ -317,8 +420,9 @@
           <div class="item-body">
             <strong>Service Downtime</strong>
             <p>
-              If our website goes down due to a technical problem, we will fix it within 7 working days. If it takes longer,
-              we will extend your service period to make up for the lost time.
+              If the website goes down because of a technical problem, we will fix it within 7 working days. If it takes longer,
+              we will extend your box's time to make up for the lost days. During planned maintenance, new bookings may be paused
+              for a short time; logos already on the wall stay up.
             </p>
           </div>
         </div>
@@ -328,136 +432,197 @@
           <div class="item-body">
             <strong>Refunds</strong>
             <p>
-              Refunds are only given in exceptional cases decided by our team, or as required by the payment processor.
+              Refunds are only given in exceptional cases decided by our team, or as required by Razorpay or the law.
               We do not refund payments for incorrect box choices or user mistakes. If you believe a refund is needed,
-              contact our support team within 30 days of your purchase.
+              mail <a class="text-link" style="margin:0" href="mailto:support@logohub.in">support@logohub.in</a> within 30 days of your payment.
             </p>
           </div>
         </div>
+
+        <h3>7. When Your Time Ends</h3>
+        <ul class="bullet-list">
+          <li>Every day the site checks for boxes whose time has ended. Your logo and listing are removed from the wall within a day of the end date.</li>
+          <li>For paid boxes and free trials, we email you when your logo is removed and explain how to come back.</li>
+          <li>After removal, the box is open for anyone to book. We cannot hold it for you, so book again before it ends if you want to keep your spot.</li>
+          <li>Free boxes have no end date. They stay up until you ask us to remove them, or until they are removed for breaking these Terms.</li>
+        </ul>
+
+        <h3>8. Links to Other Websites</h3>
+        <ul class="bullet-list">
+          <li>The logos on LogoHub link to websites, apps and shops run by other businesses. We do not control them and are not responsible for their content, products, prices or privacy practices.</li>
+          <li>A logo on the wall is not a recommendation by LogoHub. Please check a business yourself before you buy from it.</li>
+          <li>Links from paid boxes are marked as sponsored for search engines.</li>
+        </ul>
+
+        <h3>9. Contact</h3>
+        <p>
+          For any question about these Terms, your box or a payment, mail
+          <a class="text-link" style="margin:0" href="mailto:support@logohub.in">support@logohub.in</a>.
+          You can also reply to any email we have sent you.
+        </p>
       </article>
 
       <!-- ── PRIVACY POLICY ── -->
       <article class="panel panel-pp" id="privacy">
         <div class="panel-head">
-          <span class="panel-num">2</span>
-          <div>
-            <p class="kicker">Privacy Policy</p>
-            <h2>Your data &amp; privacy</h2>
-          </div>
+          <h2>Privacy Policy</h2>
         </div>
 
         <p>
-          At LogoHub, your privacy matters to us. This Privacy Policy explains what information we collect,
-          how we use it, and what rights you have over your data.
+          Your privacy matters to us. This Privacy Policy explains exactly what information LogoHub collects, what is shown
+          publicly, what is kept private, who helps us run the service, and what you can ask us to do with your data.
         </p>
 
-        <h3>1. What Information We Collect</h3>
+        <h3>1. What We Collect</h3>
+        <div class="item">
+          <div class="item-num">1</div>
+          <div class="item-body">
+            <strong>What You Type into the Booking Form</strong>
+            <p>Your company name, a short description, your type of service, the box number you pick, your logo image, the links
+            you add, and your email address.</p>
+          </div>
+        </div>
+        <div class="item">
+          <div class="item-num">2</div>
+          <div class="item-body">
+            <strong>Payment Records</strong>
+            <p>For paid boxes, Razorpay gives us a payment number and an order number. We keep these as your receipt. We never
+            receive your card, UPI or bank details.</p>
+          </div>
+        </div>
+        <div class="item">
+          <div class="item-num">3</div>
+          <div class="item-body">
+            <strong>Emails You Send Us</strong>
+            <p>If you mail our support team, we keep the conversation so we can help you.</p>
+          </div>
+        </div>
+        <div class="item">
+          <div class="item-num">4</div>
+          <div class="item-body">
+            <strong>Basic Technical Data</strong>
+            <p>Like any website, our hosting provider may record standard technical details when you open a page, such as your
+            IP address, browser type and the time of the visit. These are used only to keep the site running and secure.</p>
+          </div>
+        </div>
+
+        <h3>2. What Is Public and What Is Private</h3>
         <ul class="bullet-list">
-          <li>
-            <strong>Personal details</strong> — such as your name, email address, and account information. We use this to
-            manage your account, contact you, and process payments.
-          </li>
-          <li>
-            <strong>Usage data</strong> — information about how you use our services, including which pages you visit and
-            how long you stay. We use cookies and similar tools for this. You can turn off cookies in your browser settings.
-          </li>
-          <li>
-            <strong>Third-party data</strong> — for example, information from our payment processor to confirm a transaction.
-            This is used only to improve your experience and keep things secure.
-          </li>
+          <li><strong>Public:</strong> your logo, company name, description, type of service, links, box number and the dates your box started and ends. These appear on the wall, on your business page, and in search engines. They are also part of the website's files, which anyone's browser downloads.</li>
+          <li><strong>Private:</strong> your email address. It is never shown on the website. We store it only as a one-way fingerprint (a hash), which lets us check that one email holds one box, but cannot be turned back into your address.</li>
+          <li>For paid boxes and free trials, we also keep your email address <strong>encrypted</strong>, so we can tell you when your time ends. Only LogoHub's system holds the key to read it.</li>
         </ul>
 
-        <h3>2. How We Use Your Information</h3>
-
+        <h3>3. How We Use Your Information</h3>
         <div class="item">
           <div class="item-num">1</div>
           <div class="item-body">
-            <strong>To Provide Our Services</strong>
-            <p>We use your information to deliver the services you signed up for and to keep them running smoothly.</p>
+            <strong>To Show Your Listing</strong>
+            <p>We use your logo, name, description and links to show your box on the wall and on your business page.</p>
           </div>
         </div>
-
         <div class="item">
           <div class="item-num">2</div>
           <div class="item-body">
-            <strong>To Improve Your Experience</strong>
-            <p>We analyse how users interact with our platform so we can fix issues, improve features, and add new ones
-            based on what users need.</p>
+            <strong>To Email You About Your Box</strong>
+            <p>We send a confirmation when you book (a copy also goes to our support team so we can help you), and a message
+            when your box's time ends. We may also contact you about a payment problem, maintenance or a change to these
+            Terms. We do not send newsletters or adverts.</p>
           </div>
         </div>
-
         <div class="item">
           <div class="item-num">3</div>
           <div class="item-body">
-            <strong>To Send You Important Updates</strong>
-            <p>We may contact you about updates to the service, billing issues, maintenance, or important changes to your account.</p>
+            <strong>To Keep LogoHub Fair and Safe</strong>
+            <p>We use your email fingerprint to stop one person holding many boxes, and your payment records to match each
+            payment to exactly one box.</p>
           </div>
         </div>
 
-        <h3>3. Cookies</h3>
-        <p>Cookies are small files saved on your device when you visit a website. We use them to:</p>
-
+        <h3>4. Cookies and Browser Storage</h3>
+        <p>LogoHub <strong>does not set any cookies</strong> and does not use analytics, advertising or tracking tools.
+        Your browser keeps two small notes on your own device, which never leave it:</p>
         <div class="item">
           <div class="item-num">1</div>
           <div class="item-body">
-            <strong>Remember Your Preferences</strong>
-            <p>Cookies can save your settings or login details so your next visit is faster and more personalised.</p>
+            <strong>Your Light or Dark Choice</strong>
+            <p>So the site opens in the colours you picked last time.</p>
           </div>
         </div>
-
         <div class="item">
           <div class="item-num">2</div>
           <div class="item-body">
-            <strong>Understand How You Use the Site</strong>
-            <p>We use cookies to track which pages are visited most, which helps us improve the website.</p>
+            <strong>A Booking in Progress</strong>
+            <p>While you pay, your form details are saved in your browser so your booking can still finish if the payment app
+            closes the page. They are removed once the booking is complete.</p>
           </div>
         </div>
+        <p>You can clear both at any time through your browser settings. When you pay, Razorpay's payment window may set its own
+        cookies under Razorpay's privacy policy. Our fonts are loaded from Google Fonts, which receives your IP address
+        like any web request.</p>
 
-        <div class="item">
-          <div class="item-num">3</div>
-          <div class="item-body">
-            <strong>Manage Cookie Settings</strong>
-            <p>You can control cookies at any time through your browser settings — you can turn them off or ask to be
-            notified before any cookie is set.</p>
-          </div>
-        </div>
-
-        <h3>4. Sharing Your Information</h3>
-
+        <h3>5. Who We Share It With</h3>
         <div class="item">
           <div class="item-num">1</div>
           <div class="item-body">
             <strong>We Do Not Sell Your Data</strong>
-            <p>We will never sell your personal information to other companies for money.</p>
+            <p>We never sell or rent your personal information to anyone.</p>
           </div>
         </div>
-
         <div class="item">
           <div class="item-num">2</div>
           <div class="item-body">
-            <strong>Sharing With Service Providers</strong>
-            <p>We may share your data with trusted third-party providers (like payment processors or cloud storage services)
-            only to help us deliver the services you use. These providers are required to handle your data securely.</p>
+            <strong>Services That Help Us Run LogoHub</strong>
+            <p>We use a small number of trusted providers, only for the job each one does:</p>
+            <ul class="bullet-list">
+              <li><strong>Razorpay</strong>: processes payments.</li>
+              <li><strong>Vercel</strong>: hosts the website.</li>
+              <li><strong>GitHub</strong>: stores the website's files, including your listing and logo.</li>
+              <li><strong>Our email provider</strong>: sends and receives our emails.</li>
+            </ul>
+            <p>Some of these providers may store data outside India.</p>
+          </div>
+        </div>
+        <div class="item">
+          <div class="item-num">3</div>
+          <div class="item-body">
+            <strong>When the Law Requires It</strong>
+            <p>We may share information if a court, government body or the law requires us to.</p>
           </div>
         </div>
 
-        <h3>5. How We Protect Your Data</h3>
+        <h3>6. How Long We Keep It</h3>
+        <ul class="bullet-list">
+          <li>Your listing and logo stay on the wall until your box's time ends, then they are removed from the website.</li>
+          <li>Earlier versions of the website's files and backups may keep a copy of past listings for some time after removal.</li>
+          <li>Payment records are kept as long as tax and accounting laws require.</li>
+          <li>Support emails are kept as long as needed to help you.</li>
+        </ul>
 
+        <h3>7. Your Choices</h3>
+        <p>Mail <a class="text-link" style="margin:0" href="mailto:support@logohub.in">support@logohub.in</a> from the email
+        address you booked with, and we will:</p>
+        <ul class="bullet-list">
+          <li>Tell you what information we hold about you.</li>
+          <li>Correct your company name, description, links or logo.</li>
+          <li>Remove your listing before its end date. The <a class="text-link" style="margin:0" href="#terms">refund rules</a> above still apply.</li>
+        </ul>
+
+        <h3>8. How We Protect Your Data</h3>
         <div class="item">
           <div class="item-num">1</div>
           <div class="item-body">
-            <strong>Encryption and Security</strong>
-            <p>We use industry-standard security methods, including encryption, to protect your personal information
-            from unauthorised access or theft.</p>
+            <strong>Security Built In</strong>
+            <p>The whole site uses a secure HTTPS connection. Your email address is stored only as a fingerprint and in encrypted
+            form, and payment details never reach our servers.</p>
           </div>
         </div>
-
         <div class="item">
           <div class="item-num">2</div>
           <div class="item-body">
             <strong>No System Is Perfect</strong>
-            <p>While we do our best to keep your data safe, no internet transmission is 100% secure.
-            We will always work to minimise any risk.</p>
+            <p>We do our best to keep your data safe, but no website is 100% secure. If something goes wrong that affects your
+            data, we will tell you by email as soon as we can.</p>
           </div>
         </div>
       </article>
@@ -465,25 +630,21 @@
       <!-- ── CHANGES ── -->
       <article class="panel panel-ch" id="changes">
         <div class="panel-head">
-          <span class="panel-num">3</span>
-          <div>
-            <p class="kicker">Changes to Terms &amp; Policies</p>
-            <h2>Keeping this page up to date</h2>
-          </div>
+          <h2>Changes to these terms</h2>
         </div>
 
         <p>
-          We may update these Terms and Conditions or our Privacy Policy from time to time. Any changes will be published
-          on this page. For major changes that significantly affect how you use LogoHub, we will notify you in advance
-          by email or another clear method.
+          We may update these Terms and Conditions or our Privacy Policy from time to time. Every change is published on this
+          page, and the &ldquo;Last updated&rdquo; date at the top changes with it. For major changes that significantly affect
+          your box or your data, we will tell you in advance by email.
         </p>
         <p>
-          We encourage you to check this page occasionally. Continuing to use our services after changes are published
-          means you accept the updated Terms and Policies.
+          A change never takes away time you have already paid for. Continuing to use LogoHub after a change is published
+          means you accept the updated Terms and Policy.
         </p>
 
         <div class="agree-note">
-          By using LogoHub, you confirm that you have read and agreed to these Terms and Conditions and Privacy Policy.
+          By using LogoHub or booking a box, you confirm that you have read and agreed to these Terms and Conditions and Privacy Policy.
           <div class="agree-actions">
             <a class="btn btn-primary" href="sendrequest.html">Add Your Logo</a>
             <a class="btn btn-ghost" href="mailto:support@logohub.in">Contact Us</a>
@@ -504,7 +665,7 @@
             <img src="icons/logohub-icon.png" alt="">
             <span>LogoHub</span>
           </a>
-          <p class="footer-tagline">Every company logo in one place &mdash; one click takes you to their website.</p>
+          <p class="footer-tagline">Every company logo in one place. One click takes you to their website.</p>
           <div class="footer-social">
             <a href="mailto:support@logohub.in" aria-label="Email us" title="Email us">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
@@ -518,30 +679,30 @@
         <nav class="footer-col" aria-label="Explore">
           <h4>Explore</h4>
           <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="/brands">All Brands</a></li>
-            <li><a href="/#home">Logo Wall</a></li>
-            <li><a href="sendrequest.html">Add Icon</a></li>
-            <li><a href="sendrequest.html#boxGrid">Choose a Box</a></li>
+            <li><a href="/"><span class="fi fi-rose" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg></span>Home</a></li>
+            <li><a href="/brands"><span class="fi fi-blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg></span>All Brands</a></li>
+            <li><a href="/#home"><span class="fi fi-amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>Logo Wall</a></li>
+            <li><a href="sendrequest.html"><span class="fi fi-green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span>Add Icon</a></li>
+            <li><a href="sendrequest.html#boxGrid"><span class="fi fi-sky" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4" stroke-dasharray="3 3"/><path d="m9 12 2 2 4-4"/></svg></span>Choose a Box</a></li>
           </ul>
         </nav>
 
         <nav class="footer-col" aria-label="Learn">
           <h4>Learn</h4>
           <ul>
-            <li><a href="/#about">How It Works</a></li>
-            <li><a href="/#colours">What the Colours Mean</a></li>
-            <li><a href="logoUploadInstructions.html">Logo Size Guide</a></li>
-            <li><a href="sendrequest.html#pricing">Pricing</a></li>
+            <li><a href="/#about"><span class="fi fi-orange" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></span>How It Works</a></li>
+            <li><a href="/#colours"><span class="fi fi-pink" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></span>What the Colours Mean</a></li>
+            <li><a href="logoUploadInstructions.html"><span class="fi fi-teal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 7v4M10 7v3M14 7v4M18 7v3"/></svg></span>Logo Size Guide</a></li>
+            <li><a href="sendrequest.html#pricing"><span class="fi fi-green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>Pricing</a></li>
           </ul>
         </nav>
 
         <nav class="footer-col" aria-label="Company">
           <h4>Company</h4>
           <ul>
-            <li><a href="#privacy">Privacy Policy</a></li>
-            <li><a href="#terms">Terms &amp; Conditions</a></li>
-            <li><a href="mailto:support@logohub.in">Contact Us</a></li>
+            <li><a href="#privacy"><span class="fi fi-teal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>Privacy Policy</a></li>
+            <li><a href="#terms"><span class="fi fi-amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>Terms &amp; Conditions</a></li>
+            <li><a href="mailto:support@logohub.in"><span class="fi fi-blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>Contact Us</a></li>
           </ul>
         </nav>
       </div>
@@ -549,17 +710,21 @@
       <div class="footer-bottom">
         <div>
           <p class="footer-copy">&copy; <span id="year">2026</span> LogoHub. All rights reserved.</p>
-          <p class="footer-version">Version 1.0.0</p>
+          <p class="footer-version">Version 1.1.0</p>
         </div>
-        <div class="footer-mini-links">
-          <a href="mailto:support@logohub.in">Contact</a>
-          <a href="#privacy">Privacy</a>
-          <a href="#terms">Terms</a>
+        <div class="footer-badges">
+          <span class="footer-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Free boxes, or from &#8377;49 a year</span>
+          <span class="footer-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg>Secure payments</span>
+          <span class="footer-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Made for every screen</span>
         </div>
       </div>
 
     </div>
   </footer>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
 
   <script>
     // ── Header: mobile menu + footer year ─────────────────────

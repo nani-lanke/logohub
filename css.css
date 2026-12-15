@@ -29,17 +29,11 @@ img { max-width: 100%; display: block; }
 }
 
 /* ── Shared type ─────────────────────────────────────────── */
-.kicker {
-  margin: 0 0 12px;
-  font-size: 12px; font-weight: 700;
-  letter-spacing: 0.2em; text-transform: uppercase;
-  color: var(--accent);
-}
 .section-title {
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(28px, 3.4vw, 42px); font-weight: 700;
-  line-height: 1.15; letter-spacing: -0.01em;
+  line-height: 1.15; letter-spacing: -0.025em;
 }
 .section-sub {
   max-width: 560px;
@@ -108,8 +102,8 @@ img { max-width: 100%; display: block; }
 .brand img { width: 32px; height: 32px; object-fit: contain; }
 .brand span {
   font-family: var(--font-display);
-  font-size: 22px; font-weight: 700;
-  letter-spacing: 0.02em;
+  font-size: 21px; font-weight: 800;
+  letter-spacing: -0.02em;
   color: var(--accent);
 }
 
@@ -160,32 +154,11 @@ img { max-width: 100%; display: block; }
           mask-image: radial-gradient(ellipse 70% 80% at 50% 20%, #000 30%, transparent 75%);
 }
 
-.eyebrow {
-  display: inline-flex; align-items: center; gap: 10px;
-  margin: 0 0 28px; padding: 7px 16px;
-  font-size: 13px; font-weight: 600; letter-spacing: 0.06em;
-  color: var(--accent);
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  border-radius: 999px;
-}
-.eyebrow-dot {
-  width: 8px; height: 8px; border-radius: 50%;
-  background: var(--success);
-  box-shadow: 0 0 0 0 var(--success);
-  animation: pulse 2.2s infinite;
-}
-@keyframes pulse {
-  0%   { box-shadow: 0 0 0 0 rgba(62, 207, 142, 0.55); }
-  70%  { box-shadow: 0 0 0 9px rgba(62, 207, 142, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(62, 207, 142, 0); }
-}
-
 .hero-title {
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(42px, 7vw, 88px); font-weight: 800;
-  line-height: 1.04; letter-spacing: -0.02em;
+  line-height: 1.04; letter-spacing: -0.035em;
 }
 .hero-title em { font-style: italic; color: var(--accent); }
 
@@ -378,7 +351,7 @@ img { max-width: 100%; display: block; }
   opacity: 0.45;                                    /* quiet, so the logos stand out */
   font-size: 10px;                                  /* fallback for old browsers */
   /* Scales with the cell on every screen. cq units measure the cell inside
-     its 2px border: 50% of that width fits three Inter digits ("888" is
+     its 2px border: 50% of that width fits three digits ("888" is
      1.92em) with a margin, 70% of the height keeps the line box inside. */
   font-size: clamp(5px, min(50cqw, 70cqh), 18px);
   font-weight: 600;
@@ -415,13 +388,28 @@ img { max-width: 100%; display: block; }
   margin-bottom: 96px;
 }
 .feature.reverse .feature-img { order: 2; }
-.feature-img img {
+.feature-img img, .feature-art {
   width: 100%; aspect-ratio: 5 / 4;
   object-fit: cover;
   border-radius: 20px;
   border: 1px solid var(--border-strong);
   box-shadow: var(--shadow-lg);
 }
+
+/* Drawn pictures (index.html "How it works"): same boxes and colours as the wall */
+.feature-art { display: block; height: auto; background: var(--grid-bg); }
+.feature-art text {
+  font-family: var(--font-body);
+  text-anchor: middle; dominant-baseline: central;
+}
+.art-box  { stroke: var(--slot-border); stroke-width: 2; }
+.art-logo { fill: var(--squre-color); stroke-width: 4; }
+.art-num  { fill: var(--text-dim); opacity: 0.55; font-size: 24px; font-weight: 600; }
+.art-num-sm { font-size: 19px; }
+.art-mono { fill: #fff; font-size: 30px; font-weight: 800; }
+.art-word { font-size: 22px; font-weight: 800; letter-spacing: 0.08em; }
+.feature-art .art-key { fill: var(--text); font-size: 19px; font-weight: 600; text-anchor: start; }
+.art-cursor { fill: var(--text); stroke: var(--bg); stroke-width: 1.5; stroke-linejoin: round; }
 .feature-text h3 {
   margin: 0 0 18px;
   font-family: var(--font-display);
@@ -482,8 +470,13 @@ img { max-width: 100%; display: block; }
 
 /* ── FOOTER ─────────────────────────────────────────────── */
 .site-footer {
-  background: var(--surface-mid);
-  border-top: 1px solid var(--border);
+  position: relative;
+  background: linear-gradient(180deg, var(--surface-mid), var(--bg));
+}
+/* Gold line across the top, fading out at both ends */
+.site-footer::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-dark) 18%, var(--accent) 50%, var(--accent-dark) 82%, transparent);
 }
 .footer-inner {
   max-width: 1280px;
@@ -505,9 +498,9 @@ img { max-width: 100%; display: block; }
 .footer-logo img { width: 36px; height: 36px; object-fit: contain; }
 .footer-logo span {
   font-family: var(--font-display);
-  font-size: 26px; font-weight: 700;
+  font-size: 25px; font-weight: 800;
   color: var(--accent);
-  letter-spacing: 0.02em;
+  letter-spacing: -0.02em;
 }
 .footer-tagline {
   max-width: 280px;
@@ -518,9 +511,9 @@ img { max-width: 100%; display: block; }
 
 .footer-social { display: flex; gap: 12px; }
 .footer-social a {
-  width: 42px; height: 42px;
+  width: 44px; height: 44px;
   display: inline-flex; align-items: center; justify-content: center;
-  border-radius: 12px;
+  border-radius: 50%;
   background: var(--surface);
   border: 1px solid var(--border);
   color: var(--text);
@@ -530,24 +523,53 @@ img { max-width: 100%; display: block; }
 .footer-social a:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
 .footer-social svg { width: 18px; height: 18px; }
 
+/* Column heading with a line running after it */
 .footer-col h4 {
+  display: flex; align-items: center; gap: 14px;
   margin: 8px 0 22px;
   font-size: 13px; font-weight: 700;
-  letter-spacing: 0.16em; text-transform: uppercase;
-  color: var(--text-dim);
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--text);
+}
+.footer-col h4::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(90deg, var(--border-strong), transparent);
 }
 .footer-col ul { list-style: none; margin: 0; padding: 0; }
-.footer-col li + li { margin-top: 16px; }
-.footer-col a,
-.footer-mini-links a {
+.footer-col li + li { margin-top: 14px; }
+.footer-col a {
+  display: inline-flex; align-items: center; gap: 12px;
   font-size: 15px;
   color: var(--text);
   opacity: 0.85;
   text-decoration: none;
   transition: color 0.18s, opacity 0.18s;
 }
-.footer-col a:hover,
-.footer-mini-links a:hover { color: var(--accent); opacity: 1; }
+.footer-col a:hover { color: var(--accent); opacity: 1; }
+
+/* Icon tile in front of each footer link */
+.fi {
+  --c: var(--accent);
+  width: 30px; height: 30px; flex-shrink: 0;
+  display: inline-grid; place-items: center;
+  border-radius: 9px;
+  color: var(--c);
+  background: var(--hover-tint);
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--c) 14%, transparent);
+  border-color: color-mix(in srgb, var(--c) 30%, transparent);
+  transition: transform 0.18s;
+}
+.fi svg { width: 15px; height: 15px; }
+.footer-col a:hover .fi { transform: translateY(-2px); }
+.fi-rose   { --c: #e2557a; }
+.fi-blue   { --c: #4d79ff; }
+.fi-amber  { --c: #d4a017; }
+.fi-green  { --c: #2fb37a; }
+.fi-sky    { --c: #3a9ad9; }
+.fi-orange { --c: #f08a3c; }
+.fi-pink   { --c: #e056b0; }
+.fi-teal   { --c: #1fa7a0; }
 
 .footer-bottom {
   display: flex; align-items: center; justify-content: space-between;
@@ -556,7 +578,18 @@ img { max-width: 100%; display: block; }
 }
 .footer-copy    { margin: 0; font-size: 15px; color: var(--text-dim); }
 .footer-version { margin: 6px 0 0; font-size: 12px; color: var(--text-dim); opacity: 0.8; }
-.footer-mini-links { display: flex; gap: 18px; }
+/* Small pill badges in the bottom bar */
+.footer-badges { display: flex; flex-wrap: wrap; gap: 10px; }
+.footer-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  font-size: 13px; font-weight: 500;
+  color: var(--text-dim);
+}
+.footer-badge svg { width: 14px; height: 14px; color: var(--accent); }
 
 /* Back-to-top button */
 .to-top {
@@ -578,7 +611,7 @@ img { max-width: 100%; display: block; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .eyebrow-dot, .set > div.flash { animation: none; }
+  .set > div.flash { animation: none; }
 }
 
 /* ════════════════════════════════════════════════════════════

@@ -27,18 +27,11 @@ if (menuBtn) {
 if (navbar) {
   navbar.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 }
-// ─── Back-to-top button + footer year ─────────────────────────
-const toTop = document.querySelector('#toTop');
-if (toTop) {
-  toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-}
+// ─── Footer year (the back-to-top button lives in theme.js) ──
 const yearEl = document.querySelector('#year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-window.addEventListener('scroll', () => {
-  setMenu(false);
-  if (toTop) toTop.classList.toggle('show', window.scrollY > 400);
-});
+window.addEventListener('scroll', () => setMenu(false));
 
 // colorMap + categoryLabels live in companies.js (shared with the brand pages)
 
@@ -189,10 +182,18 @@ function openModal(company) {
 
   const actionDefs = [
     { key: 'website',   label: 'Website',   svg: svgGlobe()     },
-    { key: 'youtube',   label: 'YouTube',   svg: svgYouTube()   },
-    { key: 'instagram', label: 'Instagram', svg: svgInstagram() },
-    { key: 'whatsapp',  label: 'WhatsApp',  svg: svgWhatsApp()  },
     { key: 'location',  label: 'Location',  svg: svgLocation()  },
+    { key: 'whatsapp',  label: 'WhatsApp',  svg: svgWhatsApp()  },
+    { key: 'telegram',  label: 'Telegram',  svg: svgTelegram()  },
+    { key: 'instagram', label: 'Instagram', svg: svgInstagram() },
+    { key: 'facebook',  label: 'Facebook',  svg: svgFacebook()  },
+    { key: 'youtube',   label: 'YouTube',   svg: svgYouTube()   },
+    { key: 'twitter',   label: 'X',         svg: svgX()         },
+    { key: 'linkedin',  label: 'LinkedIn',  svg: svgLinkedIn()  },
+    { key: 'store',     label: 'Shop',      svg: svgStore()     },
+    { key: 'food',      label: 'Order Food', svg: svgFood()     },
+    { key: 'playstore', label: 'Play Store', svg: svgPlayStore() },
+    { key: 'appstore',  label: 'App Store', svg: svgAppStore()  },
   ];
 
   actionDefs.forEach(({ key, label, svg }) => {
@@ -244,6 +245,30 @@ function svgWhatsApp() {
   return `<svg viewBox="0 0 24 24" fill="currentColor">
     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
     <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.855L.057 23.117a.75.75 0 0 0 .916.919l5.404-1.461A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.726 9.726 0 0 1-4.964-1.357l-.356-.21-3.688.997 1.006-3.598-.232-.371A9.725 9.725 0 0 1 2.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>`;
+}
+function svgTelegram() {
+  return `<svg ${svgAttrs}><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>`;
+}
+function svgPlayStore() {
+  return `<svg ${svgAttrs}><path d="M5 3.5v17a.8.8 0 0 0 1.2.7L20 12.7a.8.8 0 0 0 0-1.4L6.2 2.8A.8.8 0 0 0 5 3.5z"/><path d="M5.3 3.2 15.5 14.7M5.3 20.8 15.5 9.3"/></svg>`;
+}
+function svgAppStore() {
+  return `<svg ${svgAttrs}><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M10.7 5.5 17 17M13.3 5.5 7 17M6 14h7.5M15.6 14H18"/></svg>`;
+}
+function svgFacebook() {
+  return `<svg ${svgAttrs}><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>`;
+}
+function svgX() {
+  return `<svg ${svgAttrs}><path d="M4 4h4.5L20 20h-4.5zM20 4l-6.6 7.2M4 20l6.6-7.2"/></svg>`;
+}
+function svgLinkedIn() {
+  return `<svg ${svgAttrs}><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>`;
+}
+function svgStore() {
+  return `<svg ${svgAttrs}><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>`;
+}
+function svgFood() {
+  return `<svg ${svgAttrs}><path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zm0 0v7"/></svg>`;
 }
 function svgLocation() {
   return `<svg ${svgAttrs}><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`;

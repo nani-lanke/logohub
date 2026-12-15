@@ -7,6 +7,7 @@
    1. Picks the theme: saved choice → system preference → dark
    2. Wires every .theme-toggle button to switch light / dark
    3. Remembers the choice in localStorage
+   4. Wires the footer's back-to-top button (#toTop)
    ════════════════════════════════════════════════════════════ */
 (function () {
   const KEY  = 'logohub-theme';
@@ -44,6 +45,16 @@
         setTimeout(() => root.classList.remove('theme-anim'), 400);
       });
     });
+
+    // Back-to-top button (every page's footer has one)
+    const toTop = document.getElementById('toTop');
+    if (toTop) {
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
+      const update = () => toTop.classList.toggle('show', window.scrollY > 400);
+      window.addEventListener('scroll', update, { passive: true });
+      update();
+    }
   });
 
   // Follow the OS setting live, unless the user picked one

@@ -189,7 +189,15 @@ function companyBlock(e) {
       website  : ${q(e.links.website)},
       youtube  : ${q(e.links.youtube)},
       instagram: ${q(e.links.instagram)},
+      facebook : ${q(e.links.facebook || '')},
+      twitter  : ${q(e.links.twitter || '')},
+      linkedin : ${q(e.links.linkedin || '')},
       whatsapp : ${q(e.links.whatsapp)},
+      telegram : ${q(e.links.telegram || '')},
+      playstore: ${q(e.links.playstore || '')},
+      appstore : ${q(e.links.appstore || '')},
+      store    : ${q(e.links.store || '')},
+      food     : ${q(e.links.food || '')},
       location : ${q(e.links.location)},
     },
     emailHash  : ${q(e.emailHash)},${opt('emailEnc', e.emailEnc)}${opt('paymentId', e.paymentId)}${opt('orderId', e.orderId)}
@@ -294,8 +302,8 @@ const MC = {
   text: '#221c12', dim: '#6e6656', gold: '#d6b87a', bronze: '#8c6a2c',
   line: '#e8dec9',
 };
-const FONT  = "Arial,Helvetica,'Segoe UI',sans-serif";
-const SERIF = "Georgia,'Times New Roman',Times,serif";
+// One font, as on the site; mail apps that can't load it use Arial
+const FONT  = "'Plus Jakarta Sans',Arial,Helvetica,'Segoe UI',sans-serif";
 
 const DETAIL_RE = /^[ \t]{2,}([^:]{1,40}?)[ \t]*:[ \t]*(.+)$/;
 
@@ -361,7 +369,7 @@ function mailHtml(subject, body, opts = {}) {
   const main = blocks.map((b, i) => {
     if (b.type === 'details') return detailsHtml(b.rows);
     if (i === 0 && /^Hi\b/i.test(b.text)) return `
-        <p style="margin:0 0 14px;font:400 18px/1.5 ${SERIF};color:${MC.text};">${mailLine(b.text)}</p>`;
+        <p style="margin:0 0 14px;font:400 18px/1.5 ${FONT};color:${MC.text};">${mailLine(b.text)}</p>`;
     return `
         <p style="margin:0 0 14px;font:400 15px/1.7 ${FONT};color:${MC.text};">${mailLine(b.text)}</p>`;
   }).join('');
@@ -384,13 +392,13 @@ function mailHtml(subject, body, opts = {}) {
       <tr><td style="background:${MC.ink};padding:24px 30px;border-radius:13px 13px 0 0;">
         <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
           <td style="padding-right:12px;"><img src="${site}/icons/logohub-icon.png" width="34" height="34" alt="" style="display:block;width:34px;height:34px;border:0;border-radius:8px;"></td>
-          <td style="font:bold 20px/1 ${SERIF};letter-spacing:.16em;color:${MC.gold};text-transform:uppercase;">LogoHub</td>
+          <td style="font:bold 20px/1 ${FONT};letter-spacing:.16em;color:${MC.gold};text-transform:uppercase;">LogoHub</td>
         </tr></table>
       </td></tr>
       <tr><td style="height:3px;background:${MC.gold};font-size:0;line-height:0;">&nbsp;</td></tr>
 
       <tr><td style="padding:30px 30px 4px;">
-        <h1 style="margin:0 0 18px;font:700 22px/1.3 ${SERIF};color:${MC.ink};">${escapeHtml(subject)}</h1>${main}${ctaHtml(opts.cta)}
+        <h1 style="margin:0 0 18px;font:700 22px/1.3 ${FONT};color:${MC.ink};">${escapeHtml(subject)}</h1>${main}${ctaHtml(opts.cta)}
       </td></tr>
 
       <tr><td style="padding:20px 30px 28px;">

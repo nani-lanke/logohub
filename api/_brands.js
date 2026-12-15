@@ -51,14 +51,30 @@ const svgAttrs = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 const LINKS = [
   { key: 'website',   label: 'Visit website', short: 'Website',
     svg: `<svg ${svgAttrs}><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>` },
-  { key: 'youtube',   label: 'YouTube channel', short: 'YouTube',
-    svg: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29.94 29.94 0 0 0 1 12a29.94 29.94 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29.94 29.94 0 0 0 23 12a29.94 29.94 0 0 0-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>' },
-  { key: 'instagram', label: 'Instagram', short: 'Instagram',
-    svg: `<svg ${svgAttrs}><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37zM17.5 6.5h.01"/></svg>` },
-  { key: 'whatsapp',  label: 'WhatsApp', short: 'WhatsApp',
-    svg: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"> <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/> <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.855L.057 23.117a.75.75 0 0 0 .916.919l5.404-1.461A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.726 9.726 0 0 1-4.964-1.357l-.356-.21-3.688.997 1.006-3.598-.232-.371A9.725 9.725 0 0 1 2.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>' },
   { key: 'location',  label: 'Location', short: 'Location',
     svg: `<svg ${svgAttrs}><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>` },
+  { key: 'whatsapp',  label: 'WhatsApp', short: 'WhatsApp',
+    svg: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"> <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/> <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.855L.057 23.117a.75.75 0 0 0 .916.919l5.404-1.461A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.726 9.726 0 0 1-4.964-1.357l-.356-.21-3.688.997 1.006-3.598-.232-.371A9.725 9.725 0 0 1 2.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>' },
+  { key: 'telegram',  label: 'Telegram', short: 'Telegram',
+    svg: `<svg ${svgAttrs}><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>` },
+  { key: 'instagram', label: 'Instagram', short: 'Instagram',
+    svg: `<svg ${svgAttrs}><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37zM17.5 6.5h.01"/></svg>` },
+  { key: 'facebook',  label: 'Facebook page', short: 'Facebook',
+    svg: `<svg ${svgAttrs}><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>` },
+  { key: 'youtube',   label: 'YouTube channel', short: 'YouTube',
+    svg: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29.94 29.94 0 0 0 1 12a29.94 29.94 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29.94 29.94 0 0 0 23 12a29.94 29.94 0 0 0-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>' },
+  { key: 'twitter',   label: 'X (Twitter)', short: 'X',
+    svg: `<svg ${svgAttrs}><path d="M4 4h4.5L20 20h-4.5zM20 4l-6.6 7.2M4 20l6.6-7.2"/></svg>` },
+  { key: 'linkedin',  label: 'LinkedIn', short: 'LinkedIn',
+    svg: `<svg ${svgAttrs}><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>` },
+  { key: 'store',     label: 'Shop online', short: 'Shop',
+    svg: `<svg ${svgAttrs}><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg>` },
+  { key: 'food',      label: 'Order food', short: 'Order food',
+    svg: `<svg ${svgAttrs}><path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zm0 0v7"/></svg>` },
+  { key: 'playstore', label: 'Get it on Play Store', short: 'Play Store',
+    svg: `<svg ${svgAttrs}><path d="M5 3.5v17a.8.8 0 0 0 1.2.7L20 12.7a.8.8 0 0 0 0-1.4L6.2 2.8A.8.8 0 0 0 5 3.5zM5.3 3.2 15.5 14.7M5.3 20.8 15.5 9.3"/></svg>` },
+  { key: 'appstore',  label: 'Download on the App Store', short: 'App Store',
+    svg: `<svg ${svgAttrs}><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M10.7 5.5 17 17M13.3 5.5 7 17M6 14h7.5M15.6 14H18"/></svg>` },
 ];
 
 const brandLinks = c => LINKS
@@ -120,8 +136,11 @@ function page({ title, description, canonical, image, imageAlt, ogType = 'websit
       <div class="header-actions">
         <a class="btn btn-primary btn-sm header-cta" href="/sendrequest.html">Add Your Logo</a>
         <button class="theme-toggle" type="button" aria-label="Toggle colour theme">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2M12 20.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1.5 12h2M20.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="tt-track" aria-hidden="true">
+            <span class="tt-night"></span><span class="tt-day"></span>
+            <span class="tt-stars"></span><span class="tt-clouds"></span>
+            <span class="tt-knob"><span class="tt-moon"></span><span class="tt-sun"></span></span>
+          </span>
         </button>
         <button class="header-icon" id="header-icon" type="button" aria-label="Open menu" aria-expanded="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -140,35 +159,35 @@ ${body}
             <img src="/icons/logohub-icon.png" alt="">
             <span>LogoHub</span>
           </a>
-          <p class="footer-tagline">Every company logo in one place &mdash; one click takes you to their website.</p>
+          <p class="footer-tagline">Every company logo in one place. One click takes you to their website.</p>
         </div>
 
         <nav class="footer-col" aria-label="Explore">
           <h4>Explore</h4>
           <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="/#home">Logo Wall</a></li>
-            <li><a href="/brands">All Brands</a></li>
-            <li><a href="/sendrequest.html">Add Your Logo</a></li>
+            <li><a href="/"><span class="fi fi-rose" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg></span>Home</a></li>
+            <li><a href="/#home"><span class="fi fi-amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>Logo Wall</a></li>
+            <li><a href="/brands"><span class="fi fi-blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg></span>All Brands</a></li>
+            <li><a href="/sendrequest.html"><span class="fi fi-green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span>Add Your Logo</a></li>
           </ul>
         </nav>
 
         <nav class="footer-col" aria-label="Learn">
           <h4>Learn</h4>
           <ul>
-            <li><a href="/#about">How It Works</a></li>
-            <li><a href="/#colours">What the Colours Mean</a></li>
-            <li><a href="/logoUploadInstructions.html">Logo Size Guide</a></li>
-            <li><a href="/sendrequest.html">Pricing</a></li>
+            <li><a href="/#about"><span class="fi fi-orange" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></span>How It Works</a></li>
+            <li><a href="/#colours"><span class="fi fi-pink" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></span>What the Colours Mean</a></li>
+            <li><a href="/logoUploadInstructions.html"><span class="fi fi-teal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 7v4M10 7v3M14 7v4M18 7v3"/></svg></span>Logo Size Guide</a></li>
+            <li><a href="/sendrequest.html"><span class="fi fi-green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>Pricing</a></li>
           </ul>
         </nav>
 
         <nav class="footer-col" aria-label="Company">
           <h4>Company</h4>
           <ul>
-            <li><a href="/termsandconditions.html#privacy">Privacy Policy</a></li>
-            <li><a href="/termsandconditions.html#terms">Terms &amp; Conditions</a></li>
-            <li><a href="mailto:support@logohub.in">Contact Us</a></li>
+            <li><a href="/termsandconditions.html#privacy"><span class="fi fi-teal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>Privacy Policy</a></li>
+            <li><a href="/termsandconditions.html#terms"><span class="fi fi-amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>Terms &amp; Conditions</a></li>
+            <li><a href="mailto:support@logohub.in"><span class="fi fi-blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>Contact Us</a></li>
           </ul>
         </nav>
       </div>
@@ -176,15 +195,20 @@ ${body}
       <div class="footer-bottom">
         <div>
           <p class="footer-copy">&copy; ${new Date().getFullYear()} LogoHub. All rights reserved.</p>
+          <p class="footer-version">Version 1.1.0</p>
         </div>
-        <div class="footer-mini-links">
-          <a href="mailto:support@logohub.in">Contact</a>
-          <a href="/termsandconditions.html#privacy">Privacy</a>
-          <a href="/termsandconditions.html#terms">Terms</a>
+        <div class="footer-badges">
+          <span class="footer-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Free boxes, or from &#8377;49 a year</span>
+          <span class="footer-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg>Secure payments</span>
+          <span class="footer-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Made for every screen</span>
         </div>
       </div>
     </div>
   </footer>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
 
   <script>
     // Mobile menu

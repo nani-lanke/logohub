@@ -4,10 +4,10 @@
    Theme is set on <html data-theme="dark|light"> by theme.js.
    Dark  : midnight + champagne gold
    Light : ivory + antique bronze
-   Fonts : Playfair Display (headings) · Inter (body)
+   Font  : Plus Jakarta Sans, one family for headings, text and numbers
    ════════════════════════════════════════════════════════════ */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&display=swap');
 
 /* ── Dark (default) ──────────────────────────────────────── */
 :root,
@@ -34,7 +34,6 @@
 
   --danger      : #ff7a7a;
   --success     : #3ecf8e;
-  --warn        : #f0a35a;
 
   /* logo grid */
   --grid-bg        : #07090d;
@@ -44,8 +43,9 @@
   --vertical-color : #191e2c;
   --mini-color     : #1c2131;
 
-  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --font-body   : 'Inter', 'Segoe UI', system-ui, sans-serif;
+  /* One font everywhere: both names point to the same family */
+  --font-display: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-body   : 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
 }
 
 /* ── Light ───────────────────────────────────────────────── */
@@ -72,7 +72,6 @@
 
   --danger      : #b8322f;
   --success     : #1e8a55;
-  --warn        : #b4641a;
 
   --grid-bg        : #d9cfbb;
   --slot-border    : rgba(110, 84, 36, 0.14);
@@ -89,26 +88,116 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
 
 ::selection { background: var(--accent); color: var(--accent-contrast); }
 
-/* ── Theme toggle button ─────────────────────────────────── */
+/* Browser-drawn parts, themed from the palette instead of left at their defaults */
+html {
+  caret-color: var(--accent);                               /* typing cursor */
+  accent-color: var(--accent-dark);                         /* checkboxes, radios, range */
+  scrollbar-color: var(--border-strong) var(--bg);          /* page scrollbar (Firefox, new Chrome) */
+}
+::-webkit-scrollbar { width: 11px; height: 11px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border: 3px solid var(--bg); border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--accent-dark); }
+a { text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+/* One focus ring everywhere a keyboard lands (components may set their own offset) */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ── Theme toggle: day / night switch ────────────────────────
+   Shows the current mode. Dark: moon on the right of a starry
+   night sky. Light: sun on the left of a blue sky with clouds.
+   Markup (every page): .theme-toggle > .tt-track > .tt-night,
+   .tt-day, .tt-stars, .tt-clouds, .tt-knob > .tt-sun, .tt-moon */
 .theme-toggle {
-  width: 36px; height: 36px;
+  width: 60px; height: 30px;
   margin: 0 14px 0 4px; padding: 0;
   flex-shrink: 0;
-  display: inline-flex; align-items: center; justify-content: center;
-  border-radius: 50%;
-  border: 1px solid var(--border-strong);
-  background: transparent;
-  color: var(--accent);
+  display: inline-block;
+  border: none; border-radius: 999px;
+  background: none;
   cursor: pointer;
-  transition: background 0.2s, transform 0.3s;
+  -webkit-tap-highlight-color: transparent;
 }
-.theme-toggle:hover { background: var(--hover-tint); transform: rotate(20deg); }
-.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.theme-toggle svg { width: 18px; height: 18px; }
-/* dark mode shows the sun (go light); light mode shows the moon (go dark) */
-.theme-toggle .icon-moon { display: none; }
-:root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
-:root[data-theme="light"] .theme-toggle .icon-sun  { display: none; }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.tt-track {
+  position: relative; display: block;
+  width: 100%; height: 100%;
+  border-radius: inherit; overflow: hidden;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+.tt-track > span { position: absolute; display: block; }
+.tt-night, .tt-day { inset: 0; }
+.tt-night { background: linear-gradient(135deg, #141b33, #2a3766); }
+.tt-day   { background: linear-gradient(135deg, #4aa3f0, #8fd2ff); opacity: 0; }
+
+/* Stars: dots on the left of the night sky */
+.tt-stars {
+  left: 6px; top: 4px; width: 28px; height: 22px;
+  background:
+    radial-gradient(circle at 12% 30%, #fff 0 1.1px, transparent 1.6px),
+    radial-gradient(circle at 40% 12%, #fff 0 0.8px, transparent 1.3px),
+    radial-gradient(circle at 66% 42%, #fff 0 1.3px, transparent 1.8px),
+    radial-gradient(circle at 30% 72%, #fff 0 0.9px, transparent 1.4px),
+    radial-gradient(circle at 58% 88%, #fff 0 0.7px, transparent 1.2px),
+    radial-gradient(circle at 88% 18%, #fff 0 0.7px, transparent 1.2px),
+    radial-gradient(circle at 92% 70%, #fff 0 1px,   transparent 1.5px);
+}
+
+/* Clouds: puffs on the right of the day sky */
+.tt-clouds {
+  right: 3px; bottom: 1px; width: 30px; height: 18px;
+  background:
+    radial-gradient(circle at 26% 72%, #fff 0 5px,   transparent 5.5px),
+    radial-gradient(circle at 50% 46%, #fff 0 6.5px, transparent 7px),
+    radial-gradient(circle at 76% 70%, #fff 0 5.5px, transparent 6px),
+    radial-gradient(circle at 60% 30%, rgba(255,255,255,0.65) 0 5px, transparent 5.5px);
+  opacity: 0; transform: translateX(12px);
+}
+
+/* Knob: the moon (dark, right) or the sun (light, left) */
+.tt-knob {
+  left: 3px; top: 3px; width: 24px; height: 24px;
+  border-radius: 50%;
+  transform: translateX(30px);
+}
+.tt-sun, .tt-moon { position: absolute; inset: 0; border-radius: 50%; }
+.tt-moon {
+  background:
+    radial-gradient(circle at 62% 28%, #c3c8d4 0 2.6px, transparent 3.1px),
+    radial-gradient(circle at 34% 54%, #c3c8d4 0 3.6px, transparent 4.1px),
+    radial-gradient(circle at 68% 74%, #c3c8d4 0 2.2px, transparent 2.7px),
+    radial-gradient(circle at 35% 30%, #fdfdff, #e2e5ec);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.10), 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+.tt-sun {
+  background: radial-gradient(circle at 35% 32%, #ffeb8a, #ffc21a 58%, #f6a400);
+  box-shadow: 0 0 0 3px rgba(255, 224, 102, 0.35), 0 0 10px rgba(255, 196, 30, 0.7);
+  opacity: 0;
+}
+
+:root[data-theme="light"] .tt-day    { opacity: 1; }
+:root[data-theme="light"] .tt-stars  { opacity: 0; transform: translateY(-8px); }
+:root[data-theme="light"] .tt-clouds { opacity: 1; transform: none; }
+:root[data-theme="light"] .tt-knob   { transform: translateX(0) rotate(-90deg); }
+:root[data-theme="light"] .tt-sun    { opacity: 1; }
+:root[data-theme="light"] .tt-moon   { opacity: 0; }
+
+@media (hover: hover) { .theme-toggle:hover .tt-track { filter: brightness(1.12); } }
+
+/* Slide and fade (beats the colour-only rule above while switching) */
+.tt-track, .tt-track > span, .tt-knob > span,
+html.theme-anim .tt-track, html.theme-anim .tt-track > span, html.theme-anim .tt-knob > span {
+  transition: transform 0.45s cubic-bezier(0.34, 1.3, 0.64, 1), opacity 0.35s ease, filter 0.2s ease !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tt-track, .tt-track > span, .tt-knob > span,
+  html.theme-anim .tt-track, html.theme-anim .tt-track > span, html.theme-anim .tt-knob > span {
+    transition: opacity 0.2s ease !important;
+  }
+}
 
 /* Colour-guide dot used in lists */
 .cat-dot {

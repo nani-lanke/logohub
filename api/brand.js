@@ -174,7 +174,6 @@ function directoryPage(res, { companies, colorMap, categoryLabels }) {
 
   const body = `  <section class="hero dir-hero">
     <div class="container hero-inner">
-      <p class="eyebrow"><span class="eyebrow-dot"></span>Brand directory</p>
       <h1 class="hero-title">Every brand on <em>LogoHub</em></h1>
       <p class="hero-sub">
         Indian businesses, shops and creators listed on the LogoHub wall. Open any brand to see
@@ -208,7 +207,6 @@ function notFoundPage() {
     noindex: true,
     body: `  <section class="hero dir-hero">
     <div class="container hero-inner">
-      <p class="eyebrow"><span class="eyebrow-dot"></span>Not on the wall</p>
       <h1 class="hero-title">This brand isn&rsquo;t <em>listed</em> right now.</h1>
       <p class="hero-sub">The listing may have ended, or the link has a typo.</p>
       <div class="hero-cta">

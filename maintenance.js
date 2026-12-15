@@ -37,7 +37,7 @@
     var hours = MAINTENANCE.DURATION + (MAINTENANCE.DURATION === 1 ? ' hour' : ' hours');
     var bar = document.createElement('div');
     bar.setAttribute('role', 'status');
-    bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:9999;padding:10px 16px;text-align:center;color:#fff;font:600 15px/1.4 var(--font-body, sans-serif);box-shadow:0 -4px 16px rgba(0,0,0,.2)';
+    bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:9999;padding:10px 16px;text-align:center;color:#fff;font:600 15px/1.4 var(--font-body, sans-serif);font-variant-numeric:lining-nums;box-shadow:0 -4px 16px rgba(0,0,0,.2)';
     document.body.appendChild(bar);
 
     function pad(n) { return (n < 10 ? '0' : '') + n; }
