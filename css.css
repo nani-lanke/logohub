@@ -591,6 +591,30 @@ img { max-width: 100%; display: block; }
 }
 .footer-badge svg { width: 14px; height: 14px; color: var(--accent); }
 
+/* Cookie notice (analytics.js) */
+.consent {
+  position: fixed; left: 24px; bottom: 24px; z-index: 95;
+  width: min(420px, calc(100% - 48px));
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+  box-shadow: var(--shadow-lg);
+  color: var(--text-dim);
+  font-size: 14px; line-height: 1.55;
+  animation: consent-in 0.35s ease both;
+}
+.consent p { margin: 0; }
+.consent strong { display: block; margin-bottom: 4px; color: var(--text); font-size: 15px; }
+.consent a { color: var(--accent); font-weight: 600; }
+.consent-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }
+@keyframes consent-in { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { .consent { animation: none; } }
+@media (max-width: 520px) {
+  .consent { left: 12px; right: 12px; bottom: 12px; width: auto; }
+  .consent-actions .btn { flex: 1; height: 44px; }
+}
+
 /* Back-to-top button */
 .to-top {
   position: fixed; right: 28px; bottom: 28px; z-index: 90;

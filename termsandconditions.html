@@ -29,6 +29,7 @@
   <link rel="stylesheet" href="css.css">
   <script src="theme.js"></script>
   <script src="maintenance.js"></script>
+  <script src="analytics.js"></script>
   <style>
     /* ── Hero ─────────────────────────────────────────────── */
     .legal-hero { padding-bottom: 48px; }
@@ -189,7 +190,7 @@
         The rules for booking a box on LogoHub, and exactly what happens to your details, in plain words.
         By using the site or booking a box, you agree to them.
       </p>
-      <p class="legal-updated">Last updated: 13 December 2026</p>
+      <p class="legal-updated">Last updated: 25 December 2026</p>
       <nav class="jump" aria-label="Sections">
         <a href="#summary">In Short</a>
         <a href="#terms">Terms &amp; Conditions</a>
@@ -213,7 +214,7 @@
           <li><strong>Four kinds of box.</strong> Free boxes have no end date, Available boxes get a 7-day free trial, Reserved boxes are paid online for 1 year, and Special boxes are booked through our support team.</li>
           <li><strong>Payments go through Razorpay.</strong> Your card, UPI or bank details never reach LogoHub.</li>
           <li><strong>Your listing is public; your email is not.</strong> Your logo, name, description and links are shown to everyone. Your email address is never shown and is stored only in a scrambled form.</li>
-          <li><strong>No cookies, no tracking.</strong> LogoHub sets no cookies and uses no analytics or advertising trackers.</li>
+          <li><strong>Analytics only if you allow it.</strong> LogoHub sets no cookies of its own and shows no ads. Google Analytics counts your visit only if you click Allow on the cookie notice.</li>
           <li><strong>Keep it suitable for everyone.</strong> Adult, illegal, hateful or misleading content is removed without warning.</li>
         </ul>
       </article>
@@ -539,9 +540,9 @@
           </div>
         </div>
 
-        <h3>4. Cookies and Browser Storage</h3>
-        <p>LogoHub <strong>does not set any cookies</strong> and does not use analytics, advertising or tracking tools.
-        Your browser keeps two small notes on your own device, which never leave it:</p>
+        <h3 id="cookies">4. Cookies and Browser Storage</h3>
+        <p>LogoHub <strong>sets no cookies of its own</strong> and uses no advertising trackers. Your browser keeps a few small
+        notes on your own device. The first three never leave it:</p>
         <div class="item">
           <div class="item-num">1</div>
           <div class="item-body">
@@ -557,7 +558,25 @@
             closes the page. They are removed once the booking is complete.</p>
           </div>
         </div>
-        <p>You can clear both at any time through your browser settings. When you pay, Razorpay's payment window may set its own
+        <div class="item">
+          <div class="item-num">3</div>
+          <div class="item-body">
+            <strong>Your Cookie Choice</strong>
+            <p>Whether you clicked Allow or No thanks on the cookie notice, so we don&rsquo;t ask on every page.</p>
+          </div>
+        </div>
+        <div class="item">
+          <div class="item-num">4</div>
+          <div class="item-body">
+            <strong>Google Analytics, Only With Your OK</strong>
+            <p>If you click Allow, Google Analytics sets its own cookies (named <code>_ga</code>) to count visits and tell us
+            which pages are viewed, which outside links are clicked, the type of device and browser, and the rough area
+            (city or region) a visit comes from. It never receives your email address or booking details. If you click No
+            thanks, nothing from Google Analytics is loaded.</p>
+            <p style="margin-top:12px"><button type="button" class="btn btn-ghost btn-sm" data-cookie-settings>Change my cookie choice</button></p>
+          </div>
+        </div>
+        <p>You can clear all of these at any time through your browser settings. When you pay, Razorpay's payment window may set its own
         cookies under Razorpay's privacy policy. Our fonts are loaded from Google Fonts, which receives your IP address
         like any web request.</p>
 
@@ -577,6 +596,7 @@
             <ul class="bullet-list">
               <li><strong>Razorpay</strong>: processes payments.</li>
               <li><strong>Vercel</strong>: hosts the website.</li>
+              <li><strong>Google Analytics</strong>: counts visits, only if you allow it.</li>
               <li><strong>GitHub</strong>: stores the website's files, including your listing and logo.</li>
               <li><strong>Our email provider</strong>: sends and receives our emails.</li>
             </ul>

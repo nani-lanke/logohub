@@ -114,6 +114,7 @@ function page({ title, description, canonical, image, imageAlt, ogType = 'websit
   <link rel="stylesheet" href="/theme.css">
   <link rel="stylesheet" href="/css.css">
   <script src="/theme.js"></script>
+  <script src="/analytics.js"></script>
   <style>${STYLES}</style>${ld}
 </head>
 <body>
