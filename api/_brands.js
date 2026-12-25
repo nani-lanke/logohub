@@ -86,7 +86,7 @@ const brandLinks = c => LINKS
 //  static pages. All paths are absolute (pages live under /brand/).
 // ════════════════════════════════════════════════════════════
 function page({ title, description, canonical, image, imageAlt, ogType = 'website', card = 'summary_large_image', jsonLd, noindex, body }) {
-  const ogImage = image || `${SITE}/icons/og-image.jpg`;
+  const ogImage = image || `${SITE}/icons/og-image.jpg?v=2`;
   const ld = jsonLd ? `\n  <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>` : '';
   return `<!DOCTYPE html>
 <html lang="en">
