@@ -186,7 +186,7 @@ const companies = [
     category   : 'retailAndE_Commerce',
     serviceType: 'Shopping & E-Commerce',
     buyingDate : '2026-11-15T13:46:30+05:30',
-    expiredDate: '2027-11-15T13:46:30+05:30',
+    expiredDate: Infinity,
     links: {
       website  : 'https://www.inviteaura.in/',
       youtube  : '',
@@ -207,47 +207,15 @@ const companies = [
     paymentId  : 'pay_U0NjQuuZpkrqPE',
     orderId    : 'order_U0Nj7NyTZUFLlb',
   },
-  //-----------------------New Companies-----------------------------
-
-
   {
-    box        : 134,
-    name       : 'ABC Cute Tutor',
-    shortName  : 'Cute Tutor is an educational application specially designed for kids and early learners. The app provides a colorful, fun, and interactive environment where children can learn while playing.',
-    icon       : 'screenone/box134.webp',
-    category   : 'educationAndInstituteService',
-    serviceType: 'Education and Institute Service',
-    buyingDate : '2026-12-28T21:50:52+05:30',
-    expiredDate: '2027-12-28T21:50:52+05:30',
-    links: {
-      website  : '',
-      youtube  : '',
-      instagram: '',
-      facebook : '',
-      twitter  : '',
-      linkedin : '',
-      whatsapp : '',
-      telegram : '',
-      playstore: 'https://play.google.com/store/apps/details?id=com.lovelyapps.abccutetutor&pcampaignid=web_share',
-      appstore : '',
-      store    : '',
-      food     : '',
-      location : '',
-    },
-    emailHash  : 'd6a2253096203e983c4b74767c1cd572a4b5e2dad73d4ac0521b86dd0be85b94',
-    emailEnc   : 'ZDOjy9AlDOMqilxJiSIlCctZ2EHnrgafTT0Vo0p8vX9eOW5o8PjiQ2_2WxVFunxZXw',
-    paymentId  : 'pay_UHWxHaT40bLZbE',
-    orderId    : 'order_UHWwbqvnH92zfq',
-  },
-  {
-    box        : 361,
+    box        : 97,
     name       : 'ABC Cute Tutor',
     shortName  : 'Cute Tutor is an educational application specially designed for kids and early learners. The app provides a colorful, fun, and interactive environment where children can learn while playing.',
     icon       : 'screenone/box361.webp',
     category   : 'educationAndInstituteService',
     serviceType: 'Education and Institute Service',
     buyingDate : '2026-12-28T21:55:44+05:30',
-    expiredDate: '2027-01-04T21:55:44+05:30',
+    expiredDate: Infinity,
     links: {
       website  : '',
       youtube  : '',
@@ -263,9 +231,12 @@ const companies = [
       food     : '',
       location : '',
     },
-    emailHash  : 'fc106d504926771268974bcb3945bfe19070d35fa34838f0e2cd7ec41307bfbe',
-    emailEnc   : 'tKGfs-UIBdF0wKzOHzagEmmU-55LWLwj58yvjdnTWlcoB_8plHv6ozb2CbbM58CILoU',
   },
+
+   //-----------------------New Companies-----------------------------
+
+   
+   
 ];
 
 // ════════════════════════════════════════════════════════════
