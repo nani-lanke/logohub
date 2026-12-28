@@ -211,7 +211,7 @@ const companies = [
     box        : 97,
     name       : 'ABC Cute Tutor',
     shortName  : 'Cute Tutor is an educational application specially designed for kids and early learners. The app provides a colorful, fun, and interactive environment where children can learn while playing.',
-    icon       : 'screenone/box361.webp',
+    icon       : 'screenone/box97.webp',
     category   : 'educationAndInstituteService',
     serviceType: 'Education and Institute Service',
     buyingDate : '2026-12-28T21:55:44+05:30',
